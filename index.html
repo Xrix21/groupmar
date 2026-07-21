@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GroupMAR Importadora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #12213a;
+    --navy-mid: #1e3358;
+    --gold: #c8a84b;
+    --gold-light: #e2c97e;
+    --cream: #f8f5ef;
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --border: #e0dbd0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 60px;
+    border-bottom: 1px solid rgba(200,168,75,0.25);
+  }
+  .nav-logo {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: #fff;
+    letter-spacing: 0.04em;
+  }
+  .nav-logo strong { font-weight: 700; font-size: 1.25rem; }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 92vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,168,75,0.12);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: 40px;
+    top: 40px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,168,75,0.08);
+  }
+  .hero-text { position: relative; z-index: 1; padding: 5rem 0; }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.05;
+    margin-bottom: 0.25rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+  .hero-desc {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+    max-width: 420px;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-cta {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: all 0.25s;
+  }
+  .hero-cta:hover {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  .hero-stats {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-left: 4rem;
+    border-left: 1px solid rgba(200,168,75,0.2);
+  }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    font-weight: 400;
+    margin-top: 0.25rem;
+  }
+  .stat-divider {
+    width: 30px;
+    height: 1px;
+    background: rgba(200,168,75,0.3);
+  }
+
+  /* SECTIONS */
+  .section { padding: 5rem 2.5rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::after {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+
+  /* QUIÉNES SOMOS */
+  #quienes { background: #fff; }
+  .quienes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+  .quienes-body {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.85;
+    font-weight: 300;
+  }
+  .quienes-body p + p { margin-top: 1.25rem; }
+  .firma {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .firma-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .firma-role {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 400;
+    margin-top: 0.2rem;
+  }
+  .quienes-visual {
+    position: relative;
+  }
+  .big-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    line-height: 1;
+    color: var(--navy);
+    opacity: 0.05;
+    position: absolute;
+    top: -2rem;
+    left: -1rem;
+    pointer-events: none;
+  }
+  .quienes-card {
+    background: var(--navy);
+    border-radius: 2px;
+    padding: 2.5rem;
+    position: relative;
+  }
+  .quienes-card-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.7;
+  }
+  .quienes-card-bar {
+    width: 40px;
+    height: 2px;
+    background: var(--gold);
+    margin-top: 1.5rem;
+  }
+
+  /* VALORES */
+  #valores { background: var(--cream); }
+  .valores-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 3rem;
+    border: 1px solid var(--border);
+  }
+  .valor-item {
+    background: var(--cream);
+    padding: 2.5rem 1.75rem;
+    position: relative;
+  }
+  .valor-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--navy);
+    opacity: 0.07;
+    line-height: 1;
+    margin-bottom: 1.25rem;
+  }
+  .valor-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 0.75rem;
+  }
+  .valor-body {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+  .valor-accent {
+    width: 20px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  /* PRODUCTOS */
+  #productos { background: #fff; }
+  .productos-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 3.5rem;
+  }
+  .productos-desc {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.8;
+    font-weight: 300;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .productos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .prod-item {
+    background: #fff;
+    padding: 2.25rem;
+    transition: background 0.2s;
+  }
+  .prod-item:hover { background: var(--cream); }
+  .prod-category {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  .prod-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 1.25rem;
+    line-height: 1.25;
+  }
+  .prod-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .prod-list li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    padding-left: 1rem;
+    position: relative;
+    font-weight: 300;
+  }
+  .prod-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.7rem;
+    top: 1px;
+  }
+
+  /* CLIENTES */
+  #clientes { background: var(--navy); }
+  #clientes .section-title { color: #fff; }
+  #clientes .section-label { color: var(--gold-light); }
+  #clientes .section-label::after { background: var(--gold-light); }
+  .clientes-intro {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.45);
+    max-width: 500px;
+    line-height: 1.75;
+    font-weight: 300;
+    margin-top: 1rem;
+    margin-bottom: 3.5rem;
+  }
+  .clientes-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(200,168,75,0.15);
+    border: 1px solid rgba(200,168,75,0.15);
+  }
+  .cliente-item {
+    background: var(--navy);
+    padding: 1.75rem 1.5rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    transition: all 0.2s;
+    border-top: 2px solid transparent;
+  }
+  .cliente-item:hover {
+    color: var(--gold-light);
+    border-top-color: var(--gold);
+    background: rgba(200,168,75,0.05);
+  }
+
+  /* CONTACTO */
+  #contacto { background: var(--cream); }
+  .contacto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+  .contacto-left .section-title { margin-bottom: 1rem; }
+  .contacto-desc {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+  }
+  .contacto-items { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contacto-item {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+  .contacto-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .contacto-icon svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+  .contacto-item-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .contacto-item-value {
+    font-size: 0.93rem;
+    color: var(--ink);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  .contacto-item-value a {
+    color: var(--ink);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contacto-item-value a:hover { color: var(--gold); }
+  .contacto-map-placeholder {
+    background: var(--navy);
+    height: 100%;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .map-pin-icon {
+    width: 32px;
+    height: 32px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.5;
+    opacity: 0.5;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(200,168,75,0.2);
+    padding: 1.75rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.4);
+  }
+  .footer-logo strong { font-weight: 700; color: rgba(255,255,255,0.7); }
+  .footer-copy {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.08em;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 4rem 1.25rem 3rem; min-height: auto; }
+    .hero-stats { border-left: none; border-top: 1px solid rgba(200,168,75,0.2); padding-left: 0; padding-top: 2rem; flex-direction: row; flex-wrap: wrap; gap: 1.5rem; }
+    .hero::before, .hero::after { display: none; }
+    .section { padding: 3.5rem 1.25rem; }
+    .quienes-grid, .productos-intro, .contacto-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .valores-grid { grid-template-columns: 1fr 1fr; }
+    .productos-grid { grid-template-columns: 1fr; }
+    .clientes-list { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Group<strong>MAR</strong></div>
+  <ul class="nav-links">
+    <li><a href="#quienes">Quiénes somos</a></li>
+    <li><a href="#valores">Valores</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#clientes">Clientes</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Ecuador · Desde 2020</p>
+    <h1 class="hero-title">Group<em>MAR</em></h1>
+    <p class="hero-subtitle">Importadora</p>
+    <p class="hero-desc">Importación y comercialización de productos de alta calidad. Más de 10 años de experiencia construyendo relaciones comerciales sólidas en el mercado ecuatoriano.</p>
+    <a href="#productos" class="hero-cta">Ver catálogo</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-number">10+</div>
+      <div class="stat-label">Años de experiencia</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div>
+      <div class="stat-number">8</div>
+      <div class="stat-label">Clientes institucionales</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div>
+      <div class="stat-number">3</div>
+      <div class="stat-label">Líneas de producto</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="quienes">
+  <div class="section-inner">
+    <p class="section-label">Quiénes somos</p>
+    <div class="quienes-grid">
+      <div>
+        <h2 class="section-title">Una empresa construida sobre la confianza</h2>
+        <div class="quienes-body" style="margin-top: 2rem;">
+          <p>Desde hace más de 10 años hemos venido trabajando de forma incansable como proveedores de confianza, comercializando productos de alta calidad y brindando el mejor servicio a nuestros clientes.</p>
+          <p>A partir del año 2020, como GroupMAR S.A., hemos obtenido resultados extraordinarios. Nuestros profesionales están cualificados y formados en disciplinas empresariales y comerciales, lo que garantiza nuestro trabajo.</p>
+          <p>En cada proceso de negociación y comercialización ponemos toda nuestra ética profesional, atención personal, conocimientos técnicos y dedicación empresarial.</p>
+        </div>
+        <div class="firma">
+          <div class="firma-name">Mario Almeida Robalino</div>
+          <div class="firma-role">Gerente Comercial · GroupMAR S.A.</div>
+        </div>
+      </div>
+      <div class="quienes-visual">
+        <div class="big-quote">"</div>
+        <div class="quienes-card">
+          <p class="quienes-card-quote">"Quien no vive para servir, no sirve para vivir. El convencimiento de esto se ve reflejado en el resultado de nuestro trabajo."</p>
+          <div class="quienes-card-bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="valores">
+  <div class="section-inner">
+    <p class="section-label">Nuestros valores</p>
+    <h2 class="section-title">Lo que nos define</h2>
+    <div class="valores-grid">
+      <div class="valor-item">
+        <div class="valor-num">01</div>
+        <div class="valor-accent"></div>
+        <div class="valor-title">Confidencialidad</div>
+        <p class="valor-body">Trabajamos bajo las más estrictas normas de confidencialidad en cada proceso comercial.</p>
+      </div>
+      <div class="valor-item">
+        <div class="valor-num">02</div>
+        <div class="valor-accent"></div>
+        <div class="valor-title">Confiabilidad</div>
+        <p class="valor-body">Nuestros clientes nos consideran un proveedor confiable en todos los aspectos del proceso comercial.</p>
+      </div>
+      <div class="valor-item">
+        <div class="valor-num">03</div>
+        <div class="valor-accent"></div>
+        <div class="valor-title">Transparencia</div>
+        <p class="valor-body">La transparencia y honestidad son indispensables para no generar dudas en nuestros clientes.</p>
+      </div>
+      <div class="valor-item">
+        <div class="valor-num">04</div>
+        <div class="valor-accent"></div>
+        <div class="valor-title">Servicio</div>
+        <p class="valor-body">El servicio genuino a nuestros clientes es la base de cada resultado que obtenemos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="productos">
+  <div class="section-inner">
+    <div class="productos-intro">
+      <div>
+        <p class="section-label">Productos y servicios</p>
+        <h2 class="section-title">Lo que ofrecemos</h2>
+      </div>
+      <p class="productos-desc">Importamos y distribuimos una gama completa de productos para empresas e instituciones del mercado ecuatoriano, con los mejores precios y tiempos de entrega.</p>
+    </div>
+    <div class="productos-grid">
+      <div class="prod-item">
+        <div class="prod-category">Tecnología</div>
+        <div class="prod-name">Equipos de computación</div>
+        <ul class="prod-list">
+          <li>Computadores, laptops, iPads y tablets</li>
+          <li>Impresoras, tóners y tintas</li>
+          <li>Cables, tarjetas SD y pen drives</li>
+        </ul>
+      </div>
+      <div class="prod-item">
+        <div class="prod-category">Limpieza</div>
+        <div class="prod-name">Suministros de limpieza</div>
+        <ul class="prod-list">
+          <li>Cloro, amonio y alcohol</li>
+          <li>Detergente, escobas y plásticos</li>
+          <li>Fundas, guantes y paños</li>
+        </ul>
+      </div>
+      <div class="prod-item">
+        <div class="prod-category">Oficina</div>
+        <div class="prod-name">Útiles de oficina</div>
+        <ul class="prod-list">
+          <li>Carpetas, lapiceros y esferos</li>
+          <li>Papel bond, libretas y resaltadores</li>
+          <li>Tijeras, perforadoras y grapadores</li>
+        </ul>
+      </div>
+      <div class="prod-item">
+        <div class="prod-category">Servicio técnico</div>
+        <div class="prod-name">Mantenimiento de equipos</div>
+        <ul class="prod-list">
+          <li>Equipos de computación</li>
+          <li>Equipos periféricos</li>
+          <li>Equipos similares</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="clientes">
+  <div class="section-inner">
+    <p class="section-label">Experiencia</p>
+    <h2 class="section-title">Nuestros clientes</h2>
+    <p class="clientes-intro">Instituciones y empresas que han confiado en GroupMAR para sus necesidades de suministros y equipos.</p>
+    <div class="clientes-list">
+      <div class="cliente-item">FLACSO</div>
+      <div class="cliente-item">Schlumberger del Ecuador</div>
+      <div class="cliente-item">RG23</div>
+      <div class="cliente-item">Excelente Logging Ecuador</div>
+      <div class="cliente-item">SD Consult</div>
+      <div class="cliente-item">ENYA Energía y Ambiente</div>
+      <div class="cliente-item">CEDIMA</div>
+      <div class="cliente-item">Peruzzi</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contacto">
+  <div class="section-inner">
+    <p class="section-label">Contacto</p>
+    <div class="contacto-grid">
+      <div class="contacto-left">
+        <h2 class="section-title">Hablemos</h2>
+        <p class="contacto-desc">Estamos listos para agendar una cita y conocer las necesidades de su empresa. Contáctenos por cualquiera de estos medios.</p>
+        <div class="contacto-items">
+          <div class="contacto-item">
+            <div class="contacto-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div>
+              <div class="contacto-item-label">Dirección</div>
+              <div class="contacto-item-value">Iñaquito y Atahualpa<br>Edificio Milmad, piso 8</div>
+            </div>
+          </div>
+          <div class="contacto-item">
+            <div class="contacto-icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+            </div>
+            <div>
+              <div class="contacto-item-label">Correo</div>
+              <div class="contacto-item-value">
+                <a href="mailto:mar-group@outlook.es">mar-group@outlook.es</a>
+                <a href="mailto:mar-group-cf@outlook.com">mar-group-cf@outlook.com</a>
+              </div>
+            </div>
+          </div>
+          <div class="contacto-item">
+            <div class="contacto-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6 6l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contacto-item-label">Teléfonos</div>
+              <div class="contacto-item-value">
+                <a href="tel:+5930984070664">(+593) 0984-070-664</a>
+                <a href="tel:+5930998987973">(+593) 0998-987-973</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contacto-map-placeholder">
+        <svg class="map-pin-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        <span>Quito, Ecuador</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Group<strong>MAR</strong> Importadora</div>
+  <div class="footer-copy">GroupMAR S.A. · Quito, Ecuador</div>
+</footer>
+
+</body>
+</html>
